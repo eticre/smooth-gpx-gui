@@ -25,7 +25,7 @@ jobs:
 
       - name: Crea l'eseguibile
         run: |
-          $angleBin = python -c "import kivy_deps.angle as a, os; print(os.path.join(os.path.dirname(a.__file__), '..', '..', '..', 'share', 'angle', 'bin'))"
+          $angleBin = python -c "import kivy_deps.angle as a; print(a.dep_bins[0])"
           pyinstaller --noconfirm --onefile --windowed --add-binary "$angleBin\*.dll;." --hidden-import win32timezone --hidden-import kivy.core.window.window_sdl2 --hidden-import kivy.core.text.text_sdl2 --hidden-import kivy.core.image.img_sdl2 --hidden-import kivy.core.clipboard.clipboard_winctypes smooth-gpx-kivy.py
       
       - name: Carica l'eseguibile come Artifact
