@@ -5,7 +5,9 @@ Esporta il grafico di pendenza ed eventualmente il file GPX pulito.
 """
 import os
 os.environ['KIVY_GL_BACKEND'] = 'angle_sdl2'
-os.environ['KIVY_GRAPHICS'] = 'gles'
+
+from kivy.config import Config
+Config.set('graphics', 'backend', 'angle_sdl2')
 
 import argparse
 import copy
