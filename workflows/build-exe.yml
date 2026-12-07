@@ -26,7 +26,7 @@ jobs:
 
       - name: Crea l'eseguibile
         run: |
-          pyinstaller --onefile --windowed smooth-gpx-kivy.py
+          pyinstaller --onefile --windowed --collect-all kivy --hidden-import win32timezone  smooth-gpx-kivy.py
 
       - name: Carica l'eseguibile come Artifact
         uses: actions/upload-artifact@v4
