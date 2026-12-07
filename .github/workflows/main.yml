@@ -18,15 +18,15 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Installa dipendenze e PyInstaller
+       - name: Installa dipendenze e PyInstaller
         run: |
           python -m pip install --upgrade pip
-          pip install pyinstaller
+          pip install pyinstaller kivy_deps.sdl2 kivy_deps.glew
           if (Test-Path requirements.txt) { pip install -r requirements.txt }
 
       - name: Crea l'eseguibile
         run: |
-          pyinstaller --onefile --windowed --collect-all kivy --hidden-import win32timezone smooth-gpx-kivy.py
+          pyinstaller --onefile --windowed --hidden-import win32timezone --hidden-import kivy.core.window.window_sdl2 --hidden-import kivy.core.text.text_sdl2 --hidden-import kivy.core.image.img_sdl2 --hidden-import kivy.core.clipboard.clipboard_winctypes smooth-gpx-kivy.py
 
       - name: Carica l'eseguibile come Artifact
         uses: actions/upload-artifact@v4
