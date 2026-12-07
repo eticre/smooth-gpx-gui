@@ -25,7 +25,7 @@ jobs:
 
       - name: Crea l'eseguibile
         run: |
-          pyinstaller --onefile --windowed --hidden-import win32timezone --hidden-import kivy.core.window.window_sdl2 --hidden-import kivy.core.text.text_sdl2 --hidden-import kivy.core.image.img_sdl2 --hidden-import kivy.core.clipboard.clipboard_winctypes smooth-gpx-kivy.py
+          pyinstaller --noconfirm --onefile --windowed --collect-binaries kivy_deps.angle --hidden-import win32timezone --hidden-import kivy.core.window.window_sdl2 --hidden-import kivy.core.text.text_sdl2 --hidden-import kivy.core.image.img_sdl2 --hidden-import kivy.core.clipboard.clipboard_winctypes smooth-gpx-kivy.py
 
       - name: Carica l'eseguibile come Artifact
         uses: actions/upload-artifact@v4
