@@ -288,15 +288,15 @@ def run_gui():
         title = "Smooth GPX"
 
         def build(self):
-            root = BoxLayout(orientation="vertical", padding=dp(12), spacing=dp(8))
+            root = BoxLayout(orientation="vertical", padding=dp(8), spacing=dp(4))
             root.add_widget(Label(
                 text="[b]GPX Track Smoothing[/b]",
-                markup=True, font_size="22sp", size_hint_y=None, height=dp(40)
+                markup=True, font_size="18sp", size_hint_y=None, height=dp(28)
             ))
 
             scroll = ScrollView(do_scroll_x=False)
-            content = GridLayout(cols=2, spacing=dp(8), padding=dp(4),
-                                 size_hint_y=None, row_default_height=dp(42),
+            content = GridLayout(cols=2, spacing=dp(4), padding=dp(2),
+                                 size_hint_y=None, row_default_height=dp(32),
                                  row_force_default=True)
             content.bind(minimum_height=content.setter("height"))
             self.path_input = self._path_field(
