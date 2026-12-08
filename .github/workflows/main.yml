@@ -2,12 +2,18 @@ name: Build Windows EXE
 
 on:
   push:
-    branches: [ main ] # Cambia in 'master' se il tuo branch principale si chiama così
-  workflow_dispatch:   # Ti permette di avviare la build anche manualmente dal sito
+    branches: [ main ]
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build-windows:
     runs-on: windows-latest
+    timeout-minutes: 10
 
     steps:
       - name: Scarica il codice
@@ -16,22 +22,29 @@ jobs:
       - name: Configura Python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.12'
+          python-version: '3.11'
 
       - name: Installa dipendenze e PyInstaller
         run: |
           python -m pip install --upgrade pip
-          pip install --only-binary=:all: pyinstaller kivy kivy_deps.sdl2 kivy_deps.glew kivy_deps.angle numpy matplotlib gpxpy          
+          pip install --only-binary=:all: pyinstaller kivy kivy_deps.sdl2 kivy_deps.glew kivy_deps.angle numpy matplotlib gpxpy
 
       - name: Crea l'eseguibile
         env:
           KIVY_GL_BACKEND: angle_sdl2
         run: |
           $angleBin = python -c "import kivy_deps.angle as a; print(a.dep_bins[0])"
-          pyinstaller --noconfirm --onefile --windowed --add-binary "$angleBin\*.dll;." --hidden-import win32timezone --hidden-import kivy.core.window.window_sdl2 --hidden-import kivy.core.text.text_sdl2 --hidden-import kivy.core.image.img_sdl2 --hidden-import kivy.core.clipboard.clipboard_winctypes smooth-gpx-kivy.py      
-      
+          pyinstaller --noconfirm --onefile --windowed --add-binary "$angleBin\*.dll;." --hidden-import win32timezone --hidden-import kivy.core.window.window_sdl2 --hidden-import kivy.core.text.text_sdl2 --hidden-import kivy.core.image.img_sdl2 --hidden-import kivy.core.clipboard.clipboard_winctypes smooth-gpx-kivy.py
+
       - name: Carica l'eseguibile come Artifact
         uses: actions/upload-artifact@v4
         with:
           name: smooth-gpx
           path: dist/*.exe
+
+      - name: Crea Release su GitHub
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*.exe
+          generate_release_notes: true
