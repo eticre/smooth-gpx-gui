@@ -288,6 +288,7 @@ def run_gui():
         title = "Smooth GPX"
 
         def build(self):
+            Window.size = (720, 520)
             root = BoxLayout(orientation="vertical", padding=dp(8), spacing=dp(4))
             root.add_widget(Label(
                 text="[b]GPX Track Smoothing[/b]",
@@ -331,7 +332,7 @@ def run_gui():
             ))
             self.preview = Image(
                 allow_stretch=True, keep_ratio=True,
-                size_hint_y=None, height=dp(240)
+                size_hint_y=1
             )
             root.add_widget(self.preview)
 
