@@ -3,6 +3,7 @@
 Pulizia definitiva GPX via FFT con padding e passaggi ricorsivi.
 Esporta il grafico di pendenza ed eventualmente il file GPX pulito.
 """
+
 import os
 os.environ['KIVY_GL_BACKEND'] = 'angle_sdl2'
 
@@ -455,7 +456,6 @@ def main():
         run_gui()
     else:
         run_cli()
-
 
 if __name__ == "__main__":
     main()

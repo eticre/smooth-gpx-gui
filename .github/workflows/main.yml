@@ -24,9 +24,11 @@ jobs:
           pip install --only-binary=:all: pyinstaller kivy kivy_deps.sdl2 kivy_deps.glew kivy_deps.angle numpy matplotlib gpxpy          
 
       - name: Crea l'eseguibile
+        env:
+          KIVY_GL_BACKEND: angle_sdl2
         run: |
           $angleBin = python -c "import kivy_deps.angle as a; print(a.dep_bins[0])"
-          pyinstaller --noconfirm --onefile --windowed --add-binary "$angleBin\*.dll;." --hidden-import win32timezone --hidden-import kivy.core.window.window_sdl2 --hidden-import kivy.core.text.text_sdl2 --hidden-import kivy.core.image.img_sdl2 --hidden-import kivy.core.clipboard.clipboard_winctypes smooth-gpx-kivy.py
+          pyinstaller --noconfirm --onefile --windowed --add-binary "$angleBin\*.dll;." --hidden-import win32timezone --hidden-import kivy.core.window.window_sdl2 --hidden-import kivy.core.text.text_sdl2 --hidden-import kivy.core.image.img_sdl2 --hidden-import kivy.core.clipboard.clipboard_winctypes smooth-gpx-kivy.py      
       
       - name: Carica l'eseguibile come Artifact
         uses: actions/upload-artifact@v4
