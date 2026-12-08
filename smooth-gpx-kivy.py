@@ -288,7 +288,7 @@ def run_gui():
         title = "Smooth GPX"
 
         def build(self):
-            Window.size = (720, 520)
+            Window.size = (800, 800)
             root = BoxLayout(orientation="vertical", padding=dp(8), spacing=dp(4))
             root.add_widget(Label(
                 text="[b]GPX Track Smoothing[/b]",
